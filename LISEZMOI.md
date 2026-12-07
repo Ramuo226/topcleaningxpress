@@ -12,7 +12,6 @@ Il reste à chercher et remplacer :
 | `YOUR_FORM_ID` | identifiant Formspree (étape 2) | xyzabcd |
 
 À vérifier aussi :
-- « Licensed & insured » : à garder seulement si c'est vrai.
 - Les quartiers (Atlanta, Decatur…) : à ajuster selon vos zones.
 - Le domaine : le site utilise topcleaningxpress.com (balises `canonical`, `og:`, `sitemap.xml`, `robots.txt`). Si le domaine final est topcleaningxpress.com, remplacez-le partout.
 - Les avis : remplacer `[Add 2–3 real customer reviews here]` par de vrais avis.
