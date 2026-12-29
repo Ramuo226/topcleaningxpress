@@ -334,10 +334,10 @@ footer strong{font-family:Montserrat,sans-serif;color:#fff;font-size:18px}
       <p class="contact-line">Myriam Moussa, Owner</p>
       <p class="contact-line">Phone:<a href="tel:+14044009011">(404) 400-9011</a></p>
       <p class="contact-line">Email: <a href="mailto:mmusa@topcleaningxpress.com">mmusa@topcleaningxpress.com</a></p>
-      <p class="lead">Hours: [HOURS]</p>
+      <p class="lead">Hours: morning &amp; evening service, by appointment</p>
     </div>
-    <!-- Create a free form at formspree.io and replace YOUR_FORM_ID -->
-    <form id="quote-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <!-- Form sent by FormSubmit to the owner's email (first submission must be activated from that inbox) -->
+    <form id="quote-form" action="https://formsubmit.co/ajax/mmusa@topcleaningxpress.com" method="POST">
       <label>Full name<input type="text" name="name" autocomplete="name" required placeholder="Jane Smith"></label>
       <label>Phone<input type="tel" name="phone" autocomplete="tel" required placeholder="(404) 000-0000"></label>
       <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@email.com"></label>
@@ -355,6 +355,8 @@ footer strong{font-family:Montserrat,sans-serif;color:#fff;font-size:18px}
       <label class="full">Preferred start date<input type="date" name="date"></label>
       <label class="full">Anything we should know?<textarea name="message" rows="3" placeholder="Number of restrooms, preferred hours, special requests…"></textarea></label>
       <input type="hidden" name="_subject" value="New quote request – Top Cleaning Xpress">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <button class="btn btn-primary btn-lg full" type="submit">Send my request</button>
       <p class="form-note full">We only use your details to reply to your request.</p>
       <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
@@ -393,7 +395,7 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Quote form: sends to Formspree without leaving the page
+// Quote form: sends to the owner's inbox (FormSubmit) without leaving the page
 const form = document.getElementById('quote-form');
 const statusEl = document.getElementById('form-status');
 form.addEventListener('submit', async (e) => {
@@ -406,8 +408,10 @@ form.addEventListener('submit', async (e) => {
   statusEl.className = 'form-status full';
   statusEl.textContent = 'Sending…';
   try {
-    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error();
+    const data = Object.fromEntries(new FormData(form).entries());
+    const res = await fetch(form.action, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.success === false || out.success === 'false') throw new Error();
     form.reset();
     statusEl.className = 'form-status full ok';
     statusEl.textContent = 'Thank you! We received your request and will contact you soon.';
