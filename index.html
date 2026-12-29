@@ -336,8 +336,8 @@ footer strong{font-family:Montserrat,sans-serif;color:#fff;font-size:18px}
       <p class="contact-line">Email: <a href="mailto:mmusa@topcleaningxpress.com">mmusa@topcleaningxpress.com</a></p>
       <p class="lead">Hours: morning &amp; evening service, by appointment</p>
     </div>
-    <!-- Form sent by FormSubmit to the owner's email (first submission must be activated from that inbox) -->
-    <form id="quote-form" action="https://formsubmit.co/ajax/f9bb4dd7e94074a1ad5c447ec7158399" method="POST">
+    <!-- Form sent by Web3Forms to mmusa@topcleaningxpress.com (manage at web3forms.com) -->
+    <form id="quote-form" action="https://api.web3forms.com/submit" method="POST">
       <label>Full name<input type="text" name="name" autocomplete="name" required placeholder="Jane Smith"></label>
       <label>Phone<input type="tel" name="phone" autocomplete="tel" required placeholder="(404) 000-0000"></label>
       <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@email.com"></label>
@@ -354,9 +354,10 @@ footer strong{font-family:Montserrat,sans-serif;color:#fff;font-size:18px}
       <label>Approx. size<input type="text" name="size" placeholder="e.g. 2,500 sq ft"></label>
       <label class="full">Preferred start date<input type="date" name="date"></label>
       <label class="full">Anything we should know?<textarea name="message" rows="3" placeholder="Number of restrooms, preferred hours, special requests…"></textarea></label>
-      <input type="hidden" name="_subject" value="New quote request – Top Cleaning Xpress">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="access_key" value="5533d839-f28b-4940-a62c-3720edb77063">
+      <input type="hidden" name="subject" value="New quote request – Top Cleaning Xpress">
+      <input type="hidden" name="from_name" value="Top Cleaning Xpress website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <button class="btn btn-primary btn-lg full" type="submit">Send my request</button>
       <p class="form-note full">We only use your details to reply to your request.</p>
       <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
@@ -395,7 +396,7 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Quote form: sends to the owner's inbox (FormSubmit) without leaving the page
+// Quote form: sends to the owner's inbox (Web3Forms) without leaving the page
 const form = document.getElementById('quote-form');
 const statusEl = document.getElementById('form-status');
 form.addEventListener('submit', async (e) => {
